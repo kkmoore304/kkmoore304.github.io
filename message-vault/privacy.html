@@ -25,10 +25,10 @@
 </ul>
 
 <h2>Permissions and why they are used</h2>
-<p><strong>SMS (<code>READ_SMS</code>).</strong> This is the app's core function. When you start an export, the app reads your SMS and MMS messages, including text, sender and recipient numbers, timestamps, and attachments such as photos and videos, and writes them to the folder you chose. The app does not read messages at any other time and does not receive, send, or modify messages.</p>
+<p><strong>SMS (<code>READ_SMS</code>).</strong> This is the app's core function. When you start an export, the app reads your SMS and MMS messages, including text, sender and recipient numbers, timestamps, and attachments such as photos and videos, and writes them to the folder you chose. While the app is open it also counts your messages, and when you type a number filter it checks which stored phone numbers match; these lookups use message metadata only, run on the device, and store nothing. The app does nothing in the background and does not receive, send, or modify messages.</p>
 <p><strong>Contacts (<code>READ_CONTACTS</code>), optional.</strong> If you turn on "Show contact names", the app looks up the name that matches each phone number in your contacts so the exported files can show names next to numbers. Names are written only to your export files. If you never turn this option on, the permission is never requested.</p>
 <p><strong>Notifications (<code>POST_NOTIFICATIONS</code>).</strong> Used to show export progress and a completion notice while an export runs in the background.</p>
-<p><strong>Folder access.</strong> You choose the destination folder through the Android system file picker. The app can only write inside that folder and keeps that access so you do not have to pick it again. You can revoke it by choosing a different folder or by clearing the app's data.</p>
+<p><strong>Folder access.</strong> You choose the destination folder through the Android system file picker. The app can only write inside that folder and keeps that access so you do not have to pick it again. You can revoke it by choosing a different folder (the app gives up access to the previous one) or by clearing the app's data.</p>
 
 <h2>Data storage</h2>
 <p>Exports are stored as ordinary files (<code>messages.json</code>, <code>messages.pdf</code>, and an <code>attachments</code> folder) in the location you chose. You control these files: you can open, move, share, or delete them with any file manager. The app keeps no copy elsewhere. Deleting the app does not delete your exports.</p>
